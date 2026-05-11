@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lumina — Creative Agency Landing Page</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0c10;
+    --card: #13141a;
+    --accent: #00e5ff;
+    --accent2: #ff4081;
+    --text: #e8eaf0;
+    --muted: #7a7f94;
+    --border: #1e2030;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAVBAR ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 60px;
+    background: rgba(11,12,16,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+  }
+
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  .nav-cta {
+    background: var(--accent);
+    color: #000 !important;
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-weight: 700 !important;
+    transition: background 0.2s, transform 0.15s !important;
+  }
+  .nav-cta:hover { background: #00b8d4 !important; transform: scale(1.04); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 120px 24px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 0%, rgba(0,229,255,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 80% 80%, rgba(255,64,129,0.08) 0%, transparent 60%);
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-inner { position: relative; z-index: 1; max-width: 800px; }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0,229,255,0.1);
+    border: 1px solid rgba(0,229,255,0.25);
+    border-radius: 99px;
+    padding: 7px 16px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 28px;
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 10vw, 7rem);
+    line-height: 0.95;
+    letter-spacing: 0.03em;
+    margin-bottom: 24px;
+    color: #fff;
+  }
+
+  .hero h1 span { color: var(--accent); }
+
+  .hero p {
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 520px;
+    margin: 0 auto 40px;
+    line-height: 1.8;
+    font-weight: 400;
+  }
+
+  .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #000;
+    padding: 14px 32px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 0 24px rgba(0,229,255,0.25);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,229,255,0.4); }
+
+  .btn-outline {
+    border: 1.5px solid var(--border);
+    color: var(--text);
+    padding: 14px 32px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    justify-content: center;
+    margin-top: 64px;
+    flex-wrap: wrap;
+  }
+
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    color: #fff;
+    letter-spacing: 0.05em;
+  }
+  .stat-num span { color: var(--accent); }
+  .stat-label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; }
+
+  /* ─── SECTIONS ─── */
+  section { padding: 100px 60px; }
+
+  .section-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    letter-spacing: 0.03em;
+    color: #fff;
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  .section-sub {
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 480px;
+    line-height: 1.8;
+    margin-bottom: 60px;
+  }
+
+  /* ─── SERVICES ─── */
+  #services { background: var(--bg); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+  }
+
+  .service-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px 28px;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  }
+  .service-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+    box-shadow: 0 8px 32px rgba(0,229,255,0.1);
+  }
+
+  .service-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    background: rgba(0,229,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+  }
+
+  .service-card h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 10px;
+  }
+
+  .service-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.7; }
+
+  /* ─── PORTFOLIO ─── */
+  #work { background: #0e0f14; }
+
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  @media (max-width: 768px) {
+    .portfolio-grid { grid-template-columns: 1fr; }
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    section { padding: 80px 20px; }
+  }
+
+  .portfolio-item {
+    border-radius: 14px;
+    overflow: hidden;
+    position: relative;
+    aspect-ratio: 4/3;
+    background: var(--card);
+    border: 1px solid var(--border);
+    cursor: pointer;
+  }
+
+  .portfolio-item:first-child { grid-column: span 2; }
+
+  .portfolio-bg {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3rem;
+    transition: transform 0.3s;
+  }
+  .portfolio-item:hover .portfolio-bg { transform: scale(1.05); }
+
+  .portfolio-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    display: flex;
+    align-items: flex-end;
+    padding: 20px;
+  }
+  .portfolio-item:hover .portfolio-overlay { opacity: 1; }
+
+  .portfolio-overlay h4 { font-size: 1rem; font-weight: 700; color: #fff; }
+  .portfolio-overlay p  { font-size: 0.8rem; color: var(--accent); margin-top: 2px; }
+
+  /* ─── PROCESS ─── */
+  #process { background: var(--bg); }
+
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 32px;
+    counter-reset: steps;
+  }
+
+  .step {
+    position: relative;
+    padding-top: 20px;
+  }
+
+  .step-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem;
+    color: var(--border);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  .step h4 { font-size: 1rem; font-weight: 700; color: #fff; margin-bottom: 8px; }
+  .step p  { font-size: 0.88rem; color: var(--muted); line-height: 1.7; }
+
+  /* ─── CTA ─── */
+  #cta {
+    background: linear-gradient(135deg, #0b0c10 0%, #0d1520 50%, #0b0c10 100%);
+    text-align: center;
+    padding: 120px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(0,229,255,0.08) 0%, transparent 70%);
+  }
+
+  #cta .inner { position: relative; z-index: 1; max-width: 600px; margin: 0 auto; }
+  #cta h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    color: #fff;
+    letter-spacing: 0.03em;
+    margin-bottom: 20px;
+  }
+  #cta h2 span { color: var(--accent); }
+  #cta p { color: var(--muted); font-size: 1rem; margin-bottom: 36px; line-height: 1.7; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #080910;
+    border-top: 1px solid var(--border);
+    padding: 32px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  footer .logo { font-size: 1.4rem; }
+
+  footer p { color: var(--muted); font-size: 0.85rem; }
+
+  .footer-links { display: flex; gap: 20px; }
+  .footer-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--accent); }
+  /* ─── ANIMATIONS & FILTERS ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+  }
+  .reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .filter-btns {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+  }
+  .filter-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 8px 16px;
+    border-radius: 99px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--accent);
+    color: #000;
+    border-color: var(--accent);
+  }
+
+  .portfolio-item { transition: opacity 0.4s, transform 0.4s; }
+  .portfolio-item.hidden { display: none; }
+
+  /* ─── TESTIMONIALS ─── */
+  #testimonials { background: #0e0f14; }
+  .testi-carousel {
+    display: flex;
+    gap: 24px;
+    overflow-x: auto;
+    padding-bottom: 24px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent) var(--border);
+  }
+  .testi-carousel::-webkit-scrollbar { height: 6px; }
+  .testi-carousel::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 6px; }
+  .testi-card {
+    min-width: 320px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+  }
+  .testi-text { font-size: 0.95rem; color: var(--text); line-height: 1.7; font-style: italic; margin-bottom: 24px; }
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .testi-avatar { width: 48px; height: 48px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; font-weight: bold; color: #000; }
+  .testi-info h4 { font-size: 0.95rem; color: #fff; }
+  .testi-info p { font-size: 0.8rem; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo">LUMINA</div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#cta" class="nav-cta">Get Started</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="badge">✦ Award-Winning Creative Studio</div>
+    <h1>WE BUILD <span>DIGITAL</span><br>EXPERIENCES</h1>
+    <p>Lumina is a full-service creative agency crafting stunning websites, brands, and digital products that leave a lasting impression.</p>
+    <div class="hero-btns">
+      <a href="#work" class="btn-primary">View Our Work →</a>
+      <a href="#services" class="btn-outline">Our Services</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">200<span>+</span></div>
+        <div class="stat-label">Projects Done</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">98<span>%</span></div>
+        <div class="stat-label">Client Satisfaction</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">6<span>+</span></div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="reveal">
+  <div class="section-label">What We Do</div>
+  <h2 class="section-title">OUR SERVICES</h2>
+  <p class="section-sub">We offer end-to-end digital services to help brands stand out in a crowded world.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🎨</div>
+      <h3>UI/UX Design</h3>
+      <p>Beautiful, intuitive interfaces that delight users and drive engagement through thoughtful design systems.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💻</div>
+      <h3>Web Development</h3>
+      <p>Fast, responsive websites built with modern technologies — from landing pages to complex web apps.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📱</div>
+      <h3>Mobile Apps</h3>
+      <p>Native and cross-platform mobile applications that work seamlessly on iOS and Android.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🚀</div>
+      <h3>Brand Strategy</h3>
+      <p>Compelling brand identities — logos, guidelines, and messaging that communicate your value.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📊</div>
+      <h3>Digital Marketing</h3>
+      <p>Data-driven campaigns that grow your audience, generate leads, and boost conversions.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔒</div>
+      <h3>SEO & Analytics</h3>
+      <p>Improve visibility, track performance, and make informed decisions with our analytics suite.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work" class="reveal">
+  <div class="section-label">Portfolio</div>
+  <h2 class="section-title">RECENT WORK</h2>
+  <p class="section-sub">A selection of our favourite recent projects across industries.</p>
+  
+  <div class="filter-btns">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="web">Web Dev</button>
+    <button class="filter-btn" data-filter="uiux">UI/UX</button>
+    <button class="filter-btn" data-filter="brand">Branding</button>
+    <button class="filter-btn" data-filter="app">Mobile</button>
+  </div>
+
+  <div class="portfolio-grid">
+    <div class="portfolio-item" data-category="web uiux">
+      <div class="portfolio-bg" style="background:linear-gradient(135deg,#0d1f2d,#1a3a4f)">🌊</div>
+      <div class="portfolio-overlay">
+        <div><h4>AquaFlow SaaS Platform</h4><p>Web App · UI/UX</p></div>
+      </div>
+    </div>
+    <div class="portfolio-item" data-category="brand">
+      <div class="portfolio-bg" style="background:linear-gradient(135deg,#1a0d2d,#3a1a4f)">✨</div>
+      <div class="portfolio-overlay">
+        <div><h4>Stella Brand Identity</h4><p>Branding · Design</p></div>
+      </div>
+    </div>
+    <div class="portfolio-item" data-category="web">
+      <div class="portfolio-bg" style="background:linear-gradient(135deg,#1a1a0d,#3a3a1a)">🌿</div>
+      <div class="portfolio-overlay">
+        <div><h4>GreenMart E-Commerce</h4><p>Web Dev · Shopify</p></div>
+      </div>
+    </div>
+    <div class="portfolio-item" data-category="app">
+      <div class="portfolio-bg" style="background:linear-gradient(135deg,#1a0d0d,#4f1a1a)">🔥</div>
+      <div class="portfolio-overlay">
+        <div><h4>Blaze Mobile App</h4><p>Mobile · React Native</p></div>
+      </div>
+    </div>
+    <div class="portfolio-item" data-category="web uiux">
+      <div class="portfolio-bg" style="background:linear-gradient(135deg,#0d1a1a,#1a4f4f)">🏙️</div>
+      <div class="portfolio-overlay">
+        <div><h4>Metro Landing Page</h4><p>Web Design · HTML/CSS</p></div>
+      </div>
+    </div>
+    <!-- New Demo Projects -->
+    <div class="portfolio-item" data-category="brand uiux">
+      <div class="portfolio-bg" style="background:linear-gradient(135deg,#2d0d1a,#4f1a2d)">💎</div>
+      <div class="portfolio-overlay">
+        <div><h4>Luxe Jewelry Store</h4><p>Branding · UI/UX</p></div>
+      </div>
+    </div>
+    <div class="portfolio-item" data-category="app">
+      <div class="portfolio-bg" style="background:linear-gradient(135deg,#0d2d1a,#1a4f2d)">🚴</div>
+      <div class="portfolio-overlay">
+        <div><h4>FitTrack Fitness App</h4><p>Mobile App · UI/UX</p></div>
+      </div>
+    </div>
+    <div class="portfolio-item" data-category="web">
+      <div class="portfolio-bg" style="background:linear-gradient(135deg,#2d2d0d,#4f4f1a)">🍕</div>
+      <div class="portfolio-overlay">
+        <div><h4>Slice Delivery System</h4><p>Web Dev · React</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="reveal">
+  <div class="section-label">Client Feedback</div>
+  <h2 class="section-title">WHAT THEY SAY</h2>
+  <div class="testi-carousel">
+    <div class="testi-card">
+      <p class="testi-text">"Lumina transformed our brand identity completely. The new website has increased our conversions by 40% in just two months!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar">S</div>
+        <div class="testi-info"><h4>Sarah Jenkins</h4><p>CEO, TechFlow</p></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <p class="testi-text">"The mobile app they built for us is flawless. The team was communicative, fast, and delivered beyond our expectations."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">M</div>
+        <div class="testi-info"><h4>Michael Chang</h4><p>Founder, FitTrack</p></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <p class="testi-text">"Outstanding UI/UX work. They really understand how to create intuitive designs that users love."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">E</div>
+        <div class="testi-info"><h4>Elena Rodriguez</h4><p>Product Manager</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" class="reveal">
+  <div class="section-label">How We Work</div>
+  <h2 class="section-title">OUR PROCESS</h2>
+  <p class="section-sub">A simple, transparent workflow designed to keep you informed at every step.</p>
+  <div class="process-steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <h4>Discovery</h4>
+      <p>We dive deep into your goals, audience, and competitors to build a solid strategic foundation.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <h4>Design</h4>
+      <p>Our designers craft wireframes and high-fidelity mockups that bring your vision to life.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <h4>Develop</h4>
+      <p>Engineers build your product with clean, scalable code and thorough testing at every stage.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <h4>Launch</h4>
+      <p>We deploy, monitor, and optimize your product — and provide ongoing support after go-live.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta" class="reveal">
+  <div class="inner">
+    <h2>READY TO <span>START</span><br>A PROJECT?</h2>
+    <p>Let's build something extraordinary together. Reach out and let's talk about your next big idea.</p>
+    <a href="mailto:hello@lumina.com" class="btn-primary">Get In Touch →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">LUMINA</div>
+  <p>© 2026 Lumina Creative Agency. Built with HTML, CSS & JS.</p>
+  <div class="footer-links">
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#work">Work</a>
+    <a href="#cta">Contact</a>
+  </div>
+</footer>
+
+<script>
+  // Scroll Reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('active');
+      }
+    });
+  }, { threshold: 0.1 });
+  
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Portfolio Filter
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const items = document.querySelectorAll('.portfolio-item');
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      // Remove active from all
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const filter = btn.getAttribute('data-filter');
+
+      items.forEach(item => {
+        if (filter === 'all' || item.getAttribute('data-category').includes(filter)) {
+          item.classList.remove('hidden');
+          setTimeout(() => item.style.opacity = '1', 50);
+        } else {
+          item.style.opacity = '0';
+          setTimeout(() => item.classList.add('hidden'), 400);
+        }
+      });
+    });
+  });
+</script>
+</body>
+</html>

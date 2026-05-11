@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Temperature Converter</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cold: #4fc3f7;
+    --warm: #ff7043;
+    --hot: #ef5350;
+    --bg: #0d1117;
+    --card: #161b22;
+    --border: #30363d;
+    --text: #e6edf3;
+    --muted: #8b949e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .bg-orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.15;
+    pointer-events: none;
+    transition: background 1.5s ease;
+  }
+  .orb1 { width: 400px; height: 400px; top: -100px; left: -100px; background: var(--cold); }
+  .orb2 { width: 300px; height: 300px; bottom: -50px; right: -50px; background: var(--warm); }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 480px;
+    padding: 24px;
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-bottom: 4px;
+  }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 32px;
+  }
+
+  .thermometer-visual {
+    text-align: center;
+    margin-bottom: 28px;
+    font-size: 4rem;
+    transition: all 0.5s ease;
+    filter: drop-shadow(0 0 20px rgba(79, 195, 247, 0.4));
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+
+  .input-group {
+    margin-bottom: 20px;
+  }
+
+  label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .input-row {
+    display: flex;
+    gap: 10px;
+  }
+
+  input[type="number"] {
+    flex: 1;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-family: 'Syne', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s;
+    -moz-appearance: textfield;
+  }
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; }
+  input[type="number"]:focus { border-color: var(--cold); }
+
+  select {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    color: var(--text);
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  select:focus { border-color: var(--cold); }
+
+  .convert-btn {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, #4fc3f7, #0288d1);
+    border: none;
+    border-radius: 12px;
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+    transition: transform 0.15s, box-shadow 0.15s;
+    margin-bottom: 16px;
+  }
+  .convert-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(79,195,247,0.3); }
+  .convert-btn:active { transform: translateY(0); }
+
+  .results-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+  }
+
+  .result-chip {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 12px;
+    text-align: center;
+    transition: border-color 0.3s, transform 0.2s;
+  }
+  .result-chip.highlight {
+    border-color: var(--cold);
+    transform: scale(1.03);
+  }
+
+  .result-chip .unit {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .result-chip .value {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--text);
+  }
+
+  .feel-label {
+    text-align: center;
+    margin-top: 16px;
+    font-size: 0.85rem;
+    color: var(--muted);
+    padding: 10px;
+    background: var(--bg);
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+
+  .feel-label span {
+    font-weight: 600;
+    color: var(--cold);
+  }
+
+  /* ─── ENHANCEMENTS ─── */
+  .card {
+    background: rgba(22, 27, 34, 0.6);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.2);
+  }
+
+  .copy-btn {
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 1rem;
+    padding: 4px;
+    border-radius: 4px;
+    transition: all 0.2s;
+  }
+  .copy-btn:hover { color: var(--text); background: rgba(255,255,255,0.1); }
+  
+  .value-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .history-panel {
+    margin-top: 16px;
+    background: rgba(22, 27, 34, 0.4);
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.05);
+    padding: 16px;
+    max-height: 120px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--muted) transparent;
+  }
+  .history-panel::-webkit-scrollbar { width: 4px; }
+  .history-panel::-webkit-scrollbar-thumb { background: var(--muted); border-radius: 4px; }
+  
+  .history-title {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
+  .history-item {
+    font-size: 0.85rem;
+    color: var(--text);
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    display: flex;
+    justify-content: space-between;
+  }
+  .history-item:last-child { border-bottom: none; }
+  .history-item span { color: var(--cold); font-weight: bold; }
+</style>
+</head>
+<body>
+
+<div class="bg-orb orb1" id="orb1"></div>
+<div class="bg-orb orb2" id="orb2"></div>
+
+<div class="container">
+  <h1>Temp Converter</h1>
+  <p class="subtitle">Celsius · Fahrenheit · Kelvin</p>
+
+  <div class="thermometer-visual" id="emoji">🌡️</div>
+
+  <div class="card">
+    <div class="input-group">
+      <label>Enter Temperature</label>
+      <div class="input-row">
+        <input type="number" id="tempInput" placeholder="0" value="0" oninput="convert()">
+        <select id="fromUnit" onchange="convert()">
+          <option value="celsius">°C</option>
+          <option value="fahrenheit">°F</option>
+          <option value="kelvin">K</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="results-grid">
+      <div class="result-chip" id="chip-celsius">
+        <div class="unit">Celsius</div>
+        <div class="value-wrapper">
+          <div class="value" id="res-c">0 °C</div>
+          <button class="copy-btn" onclick="copyToClipboard('res-c', this)" title="Copy">📋</button>
+        </div>
+      </div>
+      <div class="result-chip" id="chip-fahrenheit">
+        <div class="unit">Fahrenheit</div>
+        <div class="value-wrapper">
+          <div class="value" id="res-f">32 °F</div>
+          <button class="copy-btn" onclick="copyToClipboard('res-f', this)" title="Copy">📋</button>
+        </div>
+      </div>
+      <div class="result-chip" id="chip-kelvin">
+        <div class="unit">Kelvin</div>
+        <div class="value-wrapper">
+          <div class="value" id="res-k">273.15 K</div>
+          <button class="copy-btn" onclick="copyToClipboard('res-k', this)" title="Copy">📋</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="feel-label" id="feelLabel">
+      Feels like: <span id="feelText">Freezing</span>
+    </div>
+    
+    <div class="history-panel">
+      <div class="history-title">Recent Conversions</div>
+      <div id="historyList">
+        <div class="history-item" style="color: var(--muted); justify-content:center; border:none;">No history yet.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  let lastVal = null;
+  let historyCount = 0;
+
+  function toCelsius(val, unit) {
+    if (unit === 'celsius') return val;
+    if (unit === 'fahrenheit') return (val - 32) * 5/9;
+    if (unit === 'kelvin') return val - 273.15;
+  }
+
+  function convert() {
+    const val = parseFloat(document.getElementById('tempInput').value);
+    const unit = document.getElementById('fromUnit').value;
+
+    if (isNaN(val)) return;
+
+    const c = toCelsius(val, unit);
+    const f = c * 9/5 + 32;
+    const k = c + 273.15;
+
+    document.getElementById('res-c').textContent = c.toFixed(2) + ' °C';
+    document.getElementById('res-f').textContent = f.toFixed(2) + ' °F';
+    document.getElementById('res-k').textContent = k.toFixed(2) + ' K';
+
+    // Highlight selected
+    document.querySelectorAll('.result-chip').forEach(el => el.classList.remove('highlight'));
+    document.getElementById('chip-' + unit).classList.add('highlight');
+
+    // Feel label + emoji + orb color
+    let feel, emoji, color1, color2;
+    if (c <= -10) { feel = '🥶 Extremely Cold'; emoji = '🥶'; color1 = '#80deea'; color2 = '#4dd0e1'; }
+    else if (c <= 5) { feel = '❄️ Very Cold'; emoji = '❄️'; color1 = '#4fc3f7'; color2 = '#29b6f6'; }
+    else if (c <= 15) { feel = '🌬️ Cool'; emoji = '🌬️'; color1 = '#4fc3f7'; color2 = '#66bb6a'; }
+    else if (c <= 25) { feel = '😊 Comfortable'; emoji = '😊'; color1 = '#66bb6a'; color2 = '#aed581'; }
+    else if (c <= 35) { feel = '☀️ Warm'; emoji = '☀️'; color1 = '#ffd54f'; color2 = '#ff8a65'; }
+    else if (c <= 45) { feel = '🔥 Hot'; emoji = '🔥'; color1 = '#ff7043'; color2 = '#ef5350'; }
+    else { feel = '🌋 Extremely Hot'; emoji = '♨️'; color1 = '#ef5350'; color2 = '#b71c1c'; }
+
+    document.getElementById('feelText').textContent = feel;
+    document.getElementById('emoji').textContent = emoji;
+    document.getElementById('orb1').style.background = color1;
+    document.getElementById('orb2').style.background = color2;
+    
+    // Add to history if changed
+    const currentInputStr = `${val} ${unit}`;
+    if (lastVal !== currentInputStr && !isNaN(val)) {
+        lastVal = currentInputStr;
+        addToHistory(val, unit, c, f, k);
+    }
+  }
+
+  function addToHistory(val, unit, c, f, k) {
+      const list = document.getElementById('historyList');
+      if (historyCount === 0) list.innerHTML = ''; // clear empty state
+      
+      let unitSymbol = unit === 'celsius' ? '°C' : (unit === 'fahrenheit' ? '°F' : 'K');
+      
+      const item = document.createElement('div');
+      item.className = 'history-item';
+      item.innerHTML = `<div>${val} ${unitSymbol}</div> <span>${c.toFixed(1)}°C | ${f.toFixed(1)}°F | ${k.toFixed(1)}K</span>`;
+      
+      list.prepend(item);
+      if(list.children.length > 5) {
+          list.removeChild(list.lastChild);
+      }
+      historyCount++;
+  }
+
+  function copyToClipboard(elementId, btn) {
+      const text = document.getElementById(elementId).innerText;
+      navigator.clipboard.writeText(text).then(() => {
+          const original = btn.innerText;
+          btn.innerText = '✅';
+          setTimeout(() => btn.innerText = original, 1500);
+      });
+  }
+
+  convert();
+</script>
+</body>
+</html>
